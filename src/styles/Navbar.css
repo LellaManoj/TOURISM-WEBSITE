@@ -1,0 +1,7 @@
+ .topbar { height:70px; background:#fff; border-bottom:1px solid #edf1f5; }
+.nav-shell { max-width:1120px; height:100%; margin:auto; display:flex; align-items:center; justify-content:space-between; }
+.brand { display:flex; align-items:center; gap:7px; color:#1554a5; font-size:20px; font-weight:900; }
+.brand-mark { position:relative; width:40px; height:40px; color:#28a7c7; display:inline-grid; place-items:center; }.brand-palm{font-size:31px;line-height:1}.brand-wave{position:absolute;bottom:-2px;font-size:24px;color:#227bc2}
+.main-nav { display:flex; align-items:center; gap:24px; }.main-nav a{font-size:12px;font-weight:800;color:#18223a}.main-nav a.active{color:#1769cc}
+.nav-actions { display:flex; align-items:center; gap:8px; }.search-button{width:34px;height:34px;border:0;background:transparent;color:#18223a}.login-button,.register-button{height:34px;border-radius:18px;display:grid;place-items:center;font-size:12px;font-weight:800;padding:0 14px}.login-button{background:#edf2f7;color:#18223a}.register-button{background:#ff5b16;color:white}
+@media(max-width:900px){.nav-shell{padding:0 16px}.main-nav{display:none}}
