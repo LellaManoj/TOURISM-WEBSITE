@@ -1,0 +1,138 @@
+.mybookings {
+    --blue: #0a3d8f;
+    background: #f6f9ff;
+    color: #08172e;
+    padding-bottom: 40px;
+    text-align: left;
+    font-family: Poppins, "Segoe UI", sans-serif;
+}
+
+.mybookings *,
+.mybookings *::before,
+.mybookings *::after {
+    box-sizing: border-box;
+}
+
+.mybookings h1,
+.mybookings h2,
+.mybookings p {
+    margin: 0 0 8px;
+    color: inherit;
+}
+
+.mybookings header {
+    padding: 50px max(20px, calc((100% - 1060px)/2));
+    background: var(--blue);
+    color: #fff;
+}
+
+.mybookings main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 24px 20px 0;
+}
+
+.mb-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.mb-summary div,
+.mb-card {
+    background: #fff;
+    border: 1px solid #e3ecfa;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(3, 22, 56, .08);
+}
+
+.mb-summary div {
+    padding: 16px;
+}
+
+.mb-summary strong {
+    display: block;
+    font-size: 1.8rem;
+    color: var(--blue);
+}
+
+.mb-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0;
+}
+
+.mybookings button {
+    margin: 4px 8px 4px 0;
+    padding: 8px 16px;
+    border: 1px solid var(--blue);
+    border-radius: 20px;
+    background: #fff;
+    color: var(--blue);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mybookings button.active {
+    background: var(--blue);
+    color: #fff;
+}
+
+.mybookings button.danger {
+    border-color: #c62828;
+    color: #c62828;
+}
+
+.mb-card {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.mb-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    object-fit: cover;
+    background: #9cb8e0;
+}
+
+.mb-card>div {
+    padding: 18px;
+    overflow-wrap: anywhere;
+}
+
+.mb-status {
+    font-weight: 600;
+    font-size: .8rem;
+    color: var(--blue);
+}
+
+.mb-status.Completed {
+    color: #1b7a3d;
+}
+
+.mb-status.Cancelled {
+    color: #c62828;
+}
+
+.mb-empty {
+    padding: 30px;
+    text-align: center;
+}
+
+@media (max-width:680px) {
+    .mb-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .mb-card {
+        grid-template-columns: 1fr;
+    }
+
+    .mb-card img {
+        height: 200px;
+    }
+}
