@@ -4,17 +4,31 @@ import "../styles/Home.css";
 
 // CHANGE IMAGES HERE: a path inside "public" (start with /) or a full https link
 const photos = {
-    hero: "/images/banner.jpg",
-    goa: "/images/destinations/goa.jpg",
-    kerala: "/images/destinations/kerala.jpg",
-    kashmir: "/images/destinations/kashmir.jpg",
-    bali: "/images/destinations/bali.jpg",
-    family: "/images/packages/family.jpg",
-    honeymoon: "/images/packages/honeymoon.jpg",
-    adventure: "/images/packages/adventure.jpg",
-    taj: "/images/hotels/taj.jpg",
-    beach: "/images/hotels/beach.jpg",
-    hill: "/images/hotels/hill.jpg",
+    // Main website banner
+    hero: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&auto=format&fit=crop",
+
+    // Popular destinations
+    goa: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=1200&auto=format&fit=crop",
+
+    kerala: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=1200&auto=format&fit=crop",
+
+    kashmir: "https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=1200&auto=format&fit=crop",
+
+    bali: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&auto=format&fit=crop",
+
+    // Tour packages
+    family: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200&auto=format&fit=crop",
+
+    honeymoon: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=1200&auto=format&fit=crop",
+
+    adventure: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&auto=format&fit=crop",
+
+    // Hotels
+    taj: "https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1200&auto=format&fit=crop",
+
+    beach: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=1200&auto=format&fit=crop",
+
+    hill: "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=1200&auto=format&fit=crop",
 };
 const img = (key) => ({ backgroundImage: `url("${photos[key]}")` });
 const destinations = [
