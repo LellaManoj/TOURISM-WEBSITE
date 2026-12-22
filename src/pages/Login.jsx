@@ -1,7 +1,6 @@
 
+import React, { useState } from "react";
 import "../styles/Login.css";
-
-import React, { useState } from 'react';
 
 function Login() {
 
@@ -16,92 +15,121 @@ function Login() {
 
         <div className="login-page">
 
-            <div className="login-card">
+            {/* Hero Section */}
+            <div className="login-hero">
 
-                <img src="../assets/images/logo.png" alt="M3 Logo" />
+                <div className="login-hero-overlay"></div>
 
-                <div className="login-heading">
-                    <h2>Welcome Back!</h2>
-                    <p>Sign in to continue your journey with us.</p>
+                <div className="login-hero-content">
+                    <span>DISCOVER • EXPLORE • EXPERIENCE</span>
+                    <h1>Welcome Back, Traveller!</h1>
+                    <p>
+                        Your next adventure is just a step away.
+                        Sign in and continue exploring the world with us.
+                    </p>
                 </div>
 
-                <form className="login-form" onSubmit={handleSubmit}>
+            </div>
 
-                    <div className="form-group">
+            {/* Login Section */}
+            <div className="login-content">
 
-                        <label>Email Address</label>
+                <div className="login-card">
 
-                        <input
-                            type="email"
-                            placeholder="Enter your email address"
-                            required
-                            minLength={5}
-                            maxLength={100}
-                            pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
-                            title="Please enter a valid email address"
-                        />
+                    <img src="../assets/images/logo.png" alt="M3 Logo" />
 
+                    <div className="login-heading">
+                        <span className="login-subtitle">WELCOME BACK TO M3 TOURISM</span>
+                        <h2>Sign In to Your Account</h2>
+                        <p>Enter your details to continue your journey.</p>
                     </div>
 
-                    <div className="form-group">
+                    <form className="login-form" onSubmit={handleSubmit}>
 
-                        <label>Password</label>
+                        {/* Email Address */}
+                        <div className="form-group">
 
-                        <div className="password-wrapper">
+                            <label>Email Address</label>
 
                             <input
-                                type={showPassword ? "text" : "password"}
-                                placeholder="Enter your password"
+                                type="email"
+                                placeholder="Enter your email address"
                                 required
-                                minLength={8}
-                                maxLength={20}
+                                minLength={5}
+                                maxLength={100}
+                                pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                                title="Please enter a valid email address"
                             />
 
-                            <button
-                                type="button"
-                                onClick={() => setShowPassword(!showPassword)}
-                            >
-                                {showPassword ? "Hide" : "Show"}
+                        </div>
+
+                        {/* Password */}
+                        <div className="form-group">
+
+                            <label>Password</label>
+
+                            <div className="password-wrapper">
+
+                                <input
+                                    type={showPassword ? "text" : "password"}
+                                    placeholder="Enter your password"
+                                    required
+                                    minLength={8}
+                                    maxLength={20}
+                                />
+
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                >
+                                    {showPassword ? "Hide" : "Show"}
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        {/* Forgot Password */}
+                        <div className="forgot-password">
+                            <a href="#">Forgot Password?</a>
+                        </div>
+
+                        {/* Login Button */}
+                        <button type="submit" className="login-btn">
+                            Login
+                        </button>
+
+                        {/* Divider */}
+                        <div className="login-divider">
+                            <span>OR</span>
+                        </div>
+
+                        {/* Social Login */}
+                        <div className="social-login">
+
+                            <button type="button" className="google-btn">
+                                <i className="bi bi-google"></i>
+                                Continue with Google
+                            </button>
+
+                            <button type="button" className="facebook-btn">
+                                <i className="bi bi-facebook"></i>
+                                Continue with Facebook
                             </button>
 
                         </div>
 
-                    </div>
+                        {/* Register Link */}
+                        <div className="register-link">
+                            <p>
+                                Don't have an account?
+                                <a href="/register"> Register Now</a>
+                            </p>
+                        </div>
 
-                    <div className="forgot-password">
-                        <a href="#">Forgot Password?</a>
-                    </div>
+                    </form>
 
-                    <button type="submit" className="login-btn">
-                        Login
-                    </button>
-
-                    <div className="login-divider">
-                        <span>OR</span>
-                    </div>
-
-                    <div className="social-login">
-
-                        <button type="button" className="google-btn">
-                            <i className="bi bi-google"></i>
-                            Continue with Google
-                        </button>
-
-                        <button type="button" className="facebook-btn">
-                            <i className="bi bi-facebook"></i>
-                            Continue with Facebook
-                        </button>
-
-                    </div>
-
-                    <div className="register-link">
-                        <p>
-                            Don't have an account?
-                            <a href="/register"> Register Now</a>
-                        </p>
-                    </div>
-
-                </form>
+                </div>
 
             </div>
 
