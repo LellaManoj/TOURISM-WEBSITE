@@ -1,0 +1,220 @@
+.hotels {
+    --blue: #0a3d8f;
+    --orange: #ff6a13;
+    background: #f6f9ff;
+    color: #08172e;
+    padding-bottom: 40px;
+    text-align: left;
+    font-family: Poppins, "Segoe UI", sans-serif;
+}
+
+.hotels *,
+.hotels *::before,
+.hotels *::after {
+    box-sizing: border-box;
+}
+
+.hotels h1,
+.hotels h2,
+.hotels h3,
+.hotels p {
+    margin: 0 0 8px;
+    color: inherit;
+}
+
+.hotels-hero {
+    min-height: 340px;
+    padding: 80px max(20px, calc((100% - 1160px)/2));
+    color: #fff;
+    background: var(--blue) center/cover;
+    box-shadow: inset 700px 0 300px -300px rgba(3, 22, 56, .75);
+}
+
+.hotels .hotels-hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.hotels-search {
+    position: relative;
+    max-width: 1100px;
+    width: calc(100% - 32px);
+    margin: -40px auto 0;
+    padding: 16px 22px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) auto;
+    gap: 14px;
+    align-items: end;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(3, 22, 56, .18);
+}
+
+.hotels label {
+    display: grid;
+    gap: 4px;
+    font-size: .82rem;
+    font-weight: 600;
+    min-width: 0;
+}
+
+.hotels select,
+.hotels input:not([type=checkbox]) {
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #d5e0f3;
+    border-radius: 8px;
+    background: #fff;
+    color: #08172e;
+}
+
+.hotels-btn {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 18px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.hotels-btn.orange {
+    background: var(--orange);
+}
+
+.hotels-toast {
+    position: sticky;
+    top: 10px;
+    z-index: 5;
+    max-width: 800px;
+    margin: 20px auto 0;
+    padding: 14px 18px;
+    background: #08172e;
+    color: #fff;
+    border-radius: 10px;
+}
+
+.hotels-toast button {
+    background: none;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+    float: right;
+}
+
+.hotels-body {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px 0;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.hotels-filters,
+.hotels-card {
+    background: #fff;
+    border: 1px solid #e3ecfa;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(3, 22, 56, .08);
+}
+
+.hotels-filters {
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+}
+
+.hotels fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+}
+
+.hotels label.check {
+    display: flex;
+    gap: 8px;
+    font-weight: 400;
+}
+
+.hotels-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.hotels-top select {
+    width: auto !important;
+}
+
+.hotels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.hotels-card {
+    overflow: hidden;
+}
+
+.hotels-photo {
+    height: 190px;
+    background: #9cb8e0 center/cover;
+}
+
+.hotels-info {
+    padding: 16px;
+}
+
+.hotels-stars {
+    color: #f5a623;
+}
+
+.hotels-card ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0;
+    list-style: none;
+}
+
+.hotels-card li {
+    padding: 3px 9px;
+    font-size: .75rem;
+    background: #e9f0fc;
+    border-radius: 20px;
+}
+
+.hotels-card details {
+    margin-bottom: 12px;
+    font-size: .88rem;
+}
+
+.hotels-card summary {
+    cursor: pointer;
+    color: var(--blue);
+    font-weight: 600;
+}
+
+@media (max-width:900px) {
+    .hotels-search {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hotels-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width:560px) {
+    .hotels-search {
+        grid-template-columns: 1fr;
+    }
+}
