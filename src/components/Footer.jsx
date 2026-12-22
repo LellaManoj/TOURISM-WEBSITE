@@ -1,53 +1,74 @@
 import { Link } from 'react-router-dom'
-import { ArrowUp } from 'lucide-react'
 import '../styles/Footer.css'
+import { Logo } from './Navbar'
 
-function Footer({ compact = false }) {
-  return (
-    <footer className={compact ? 'site-footer compact' : 'site-footer'}>
-      <div className="footer-main">
-        <div className="footer-brand">
-          <div className="footer-brand-row">
-            <span className="footer-mark" aria-hidden="true">🌴</span>
-            <strong>M3-Tourism</strong>
-          </div>
-          <p>Explore the world, create unforgettable memories.</p>
-        </div>
-        <div className="footer-links">
-          <h3>Quick Links</h3>
-          <div>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-            <Link to="/destinations">Destinations</Link>
-            <Link to="/packages">Packages</Link>
-            <Link to="/hotels">Hotels</Link>
-            <Link to="/gallery">Gallery</Link>
-            <Link to="/contact">Contact</Link>
-          </div>
-        </div>
-        <div className="footer-social">
-          <h3>Follow Us</h3>
-          <div className="social-row">
-            <a href="#facebook" aria-label="Facebook">f</a>
-            <a href="#instagram" aria-label="Instagram">◎</a>
-            <a href="#youtube" aria-label="YouTube">▶</a>
-            <a href="#linkedin" aria-label="LinkedIn">in</a>
-          </div>
-        </div>
-      </div>
-      <div className="footer-bottom">
-        <p>© 2026 M3-Tourism. All rights reserved.</p>
-        <div>
-          <a href="#privacy">Privacy Policy</a>
-          <span>|</span>
-          <a href="#terms">Terms &amp; Conditions</a>
-        </div>
-        <button type="button" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-          <ArrowUp size={20} />
-        </button>
-      </div>
-    </footer>
-  )
+const columns = [
+    {
+        title: 'Quick Links', links: [
+            ['Home', '/'], ['About', '/about'], ['Tour Packages', '/packages'],
+            ['Hotels', '/hotels'], ['Gallery', '/gallery'],
+        ]
+    },
+    {
+        title: 'Popular Destinations', links: ['Goa', 'Kerala', 'Kashmir', 'Bali', 'Dubai', 'Switzerland']
+            .map((name) => [name, `/destinations/${name.toLowerCase()}`])
+    },
+    {
+        title: 'Travel Information', links: [
+            ['All Destinations', '/destinations'], ['My Bookings', '/my-bookings'],
+            ['Travel Help', '/contact'], ['Login', '/login'], ['Create Account', '/register'],
+        ]
+    },
+]
+
+// Sample social links: replace with your own profile URLs
+const socials = [
+    ['Facebook', 'https://facebook.com', 'M14 8h3V4h-3c-3 0-4 2-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z'],
+    ['Instagram', 'https://instagram.com', 'M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8zm4 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'],
+    ['YouTube', 'https://youtube.com', 'M4 6h16q2 0 2 6t-2 6H4q-2 0-2-6t2-6zm6 3v6l5-3-5-3z'],
+    ['LinkedIn', 'https://linkedin.com', 'M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm4 6h4v2c2-3 7-3 7 3v7h-4v-6c0-3-3-3-3 0v6h-4z'],
+]
+
+export default function Footer() {
+    return (
+        <footer className="wl-footer">
+            <div className="wl-footer__grid">
+                <div>
+                    <Logo />
+                    <p>Explore the world and create unforgettable memories with curated tours, comfortable stays and friendly support.</p>
+                    <div className="wl-socials">
+                        {socials.map(([name, url, d]) => (
+                            <a key={name} href={url} target="_blank" rel="noreferrer" aria-label={name}>
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                                    <path d={d} fillRule="evenodd" />
+                                </svg>
+                            </a>
+                        ))}
+                    </div>
+                </div>
+
+                {columns.map(({ title, links }) => (
+                    <nav key={title} aria-label={title}>
+                        <h2>{title}</h2>
+                        <ul>
+                            {links.map(([label, to]) => (
+                                <li key={label}><Link to={to}>{label}</Link></li>
+                            ))}
+                        </ul>
+                    </nav>
+                ))}
+
+                <div>
+                    <h2>Contact Us</h2>
+                    <address>
+                        <p>123 Travel Plaza,<br />Bangalore, India</p>
+                        <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+                        <p><a href="mailto:hello@M3-Tourism.com">hello@M3-Tourism.com</a></p>
+                    </address>
+                    <small>Sample details for demonstration only.</small>
+                </div>
+            </div>
+            <p className="wl-footer__copy">© {new Date().getFullYear()} M3-Tourism. All rights reserved.</p>
+        </footer>
+    )
 }
-
-export default Footer
