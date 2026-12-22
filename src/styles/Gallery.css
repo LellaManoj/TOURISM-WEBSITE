@@ -1,0 +1,282 @@
+.gallery-page {
+  background: #fff;
+  color: #0b2545;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+.gallery-hero {
+  height: 210px;
+  display: flex;
+  align-items: center;
+  background-position: center 58%;
+  background-size: cover;
+  overflow: hidden;
+}
+
+.gallery-hero__content {
+  width: min(1140px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.gallery-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -2px;
+  font-weight: 800;
+}
+
+.gallery-hero p {
+  margin: 14px 0 10px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.gallery-hero__content > span {
+  display: block;
+  width: 56px;
+  height: 5px;
+  border-radius: 99px;
+  background: #f7b500;
+}
+
+.gallery-body {
+  width: min(1140px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 14px 0 30px;
+}
+
+.gallery-breadcrumb {
+  height: 43px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #6b7f96;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gallery-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #0b64d6;
+  text-decoration: none;
+}
+
+.gallery-breadcrumb svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+.gallery-breadcrumb strong {
+  color: #53698a;
+  font-weight: 700;
+}
+
+.gallery-filters {
+  min-height: 50px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.gallery-filters button {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 20px;
+  border: 1px solid #dde7f1;
+  border-radius: 999px;
+  background: #edf3f8;
+  color: #263b50;
+  font: 700 12px 'Poppins', 'Segoe UI', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(11, 37, 69, .04);
+}
+
+.gallery-filters button svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.gallery-filters button.active {
+  border-color: #0b64d6;
+  background: #0b64d6;
+  color: #fff;
+  box-shadow: 0 5px 12px rgba(11, 100, 214, .18);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gallery-card {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #dce8f2;
+  box-shadow: 0 3px 8px rgba(11, 37, 69, .1);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .25s ease;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-card__favorite {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .96);
+  color: #0b64d6;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .12);
+}
+
+.gallery-card__favorite svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.gallery-card__favorite.active svg {
+  fill: currentColor;
+}
+
+.gallery-card__location {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(8, 40, 69, .88);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  backdrop-filter: blur(3px);
+}
+
+.gallery-card__location svg {
+  width: 14px;
+  height: 14px;
+  fill: #fff;
+}
+
+.gallery-load-more {
+  height: 58px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.gallery-load-more button {
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #0b64d6;
+  color: #fff;
+  font: 800 12px 'Poppins', 'Segoe UI', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(11, 100, 214, .18);
+}
+
+.gallery-load-more button svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 980px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery-filters {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-hero {
+    height: 180px;
+  }
+
+  .gallery-hero__content,
+  .gallery-body {
+    width: min(100% - 24px, 1140px);
+  }
+
+  .gallery-hero h1 {
+    font-size: 42px;
+  }
+
+  .gallery-hero p {
+    font-size: 14px;
+  }
+
+  .gallery-filters {
+    justify-content: flex-start;
+  }
+
+  .gallery-filters button {
+    height: 36px;
+    padding: 0 13px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-card {
+    height: 145px;
+  }
+}
+
+@media (max-width: 420px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
