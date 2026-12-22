@@ -1,6 +1,8 @@
 import { Routes, Route } from 'react-router-dom'
 import Layout from '../components/Layout'
 
+
+
 // Loads every page file. A page that is still empty shows a placeholder
 // instead of breaking the build.
 const pages = import.meta.glob('../pages/*.jsx', { eager: true })
@@ -10,7 +12,7 @@ const routes = [
     ['/about', 'About'],
     ['/destinations', 'Destinations'],
     ['/destinations/:id', 'DestinationDetails'],
-    ['/packages', 'TourPackages'],
+   ['/packages', 'Packages'],
     ['/packages/:id', 'PackageDetails'],
     ['/hotels', 'Hotels'],
     ['/gallery', 'Gallery'],
