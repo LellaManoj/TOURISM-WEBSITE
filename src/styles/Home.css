@@ -1,0 +1,226 @@
+.home {
+    --blue: #0a3d8f;
+    --orange: #ff6a13;
+    --navy: #08172e;
+    background: #f6f9ff;
+    color: var(--navy);
+    padding-bottom: 40px;
+    text-align: left;
+    font-family: Poppins, "Segoe UI", sans-serif;
+}
+
+.home *,
+.home *::before,
+.home *::after {
+    box-sizing: border-box;
+}
+
+.home h1,
+.home h2,
+.home h3,
+.home p,
+.home blockquote {
+    margin: 0 0 8px;
+    color: inherit;
+}
+
+.home-hero {
+    min-height: 480px;
+    padding: 70px max(20px, calc((100% - 1160px)/2)) 90px;
+    color: #fff;
+    background-color: var(--blue);
+    background-size: cover;
+    background-position: center;
+    box-shadow: inset 700px 0 300px -300px rgba(3, 22, 56, .75);
+}
+
+.home .home-hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
+.home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.home .home-btn {
+    display: inline-block;
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 22px;
+    background: var(--orange);
+    color: #fff;
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.home .home-btn.blue {
+    background: var(--blue);
+}
+
+.home .home-btn.light {
+    background: #fff;
+    color: var(--blue);
+}
+
+.home .home-btn:hover {
+    filter: brightness(.93);
+}
+
+.home-search {
+    position: relative;
+    max-width: 960px;
+    width: calc(100% - 32px);
+    margin: -44px auto 0;
+    padding: 14px 22px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    gap: 16px;
+    align-items: end;
+    background: #fff;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(10, 60, 140, .18);
+}
+
+.home-search label {
+    display: grid;
+    gap: 4px;
+    font-size: .8rem;
+    font-weight: 600;
+    min-width: 0;
+}
+
+.home-search select,
+.home-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #dbe5f5;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--navy);
+}
+
+.home-section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 44px 20px 0;
+}
+
+.home-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 14px;
+}
+
+.home-heading a,
+.home-link {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.home-link {
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.home-grid.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.home-card,
+.home-box {
+    background: #fff;
+    border: 1px solid #e3ecfa;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(10, 60, 140, .08);
+}
+
+.home-card {
+    overflow: hidden;
+    transition: transform .2s;
+}
+
+.home-card:hover {
+    transform: translateY(-4px);
+}
+
+.home-card>div:last-child,
+.home-box {
+    padding: 16px;
+}
+
+.home-photo {
+    height: 180px;
+    background: #9cc4f5 center/cover;
+}
+
+.home-avatar {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.home-stars {
+    color: #f5a623;
+}
+
+.home-banner {
+    max-width: 1160px;
+    width: calc(100% - 40px);
+    margin: 44px auto 0;
+    padding: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-radius: 14px;
+    background: var(--blue);
+    color: #fff;
+}
+
+@media (max-width:900px) {
+
+    .home-grid,
+    .home-grid.four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-search {
+        grid-template-columns: 1fr 1fr;
+        border-radius: 18px;
+    }
+}
+
+@media (max-width:560px) {
+
+    .home-grid,
+    .home-grid.four,
+    .home-search {
+        grid-template-columns: 1fr;
+    }
+}
