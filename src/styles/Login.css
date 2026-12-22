@@ -1,20 +1,24 @@
 .login-page {
+    width: 100%;
     min-height: 100vh;
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     background-image: url("../assets/images/banner.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    box-sizing: border-box;
 }
 .login-card {
-    width: 400px;
-    background-color: #ffffff;
-    padding: 40px;
-    border-radius: 15px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+    box-sizing: border-box;
 }
 .login-logo {
     text-align: center;
@@ -71,4 +75,197 @@
 
 .form-group input:focus {
     border-color: #0877D1;
+}
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 65px;
+}
+
+.password-wrapper button {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #0877D1;
+    cursor: pointer;
+    font-weight: 600;
+}
+.forgot-password {
+    text-align: right;
+    margin-top: -8px;
+    margin-bottom: 20px;
+}
+
+.forgot-password a {
+    color: #0877D1;
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-password a:hover {
+    color: #F36B21;
+    text-decoration: underline;
+}
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    background-color: #0877D1;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background-color: #F36B21;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    color: #777;
+    font-size: 13px;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #ddd;
+}
+.social-login {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.social-login button {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.google-btn {
+    color: #333;
+}
+
+.facebook-btn {
+    color: #1877F2;
+}
+
+.social-login button:hover {
+    background-color: #f5f8fc;
+    transform: translateY(-2px);
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #555;
+}
+
+.register-link a {
+    color: #0877D1;
+    font-weight: 600;
+    text-decoration: none;
+    margin-left: 4px;
+    transition: 0.3s ease;
+}
+
+.register-link a:hover {
+    color: #F36B21;
+}
+
+/* mediaa queries */
+@media (max-width: 768px) {
+    .login-page {
+        padding: 20px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+        padding: 30px 22px;
+    }
+
+    .login-card img {
+        max-width: 120px;
+    }
+
+    .login-heading h2 {
+        font-size: 24px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+    .login-page {
+        padding: 45px 25px;
+    }
+
+    .login-card {
+        max-width: 420px;
+    }
+}
+
+/* Mobile devices */
+@media (max-width: 768px) {
+    .login-page {
+        min-height: auto;
+        padding: 40px 18px;
+    }
+
+    .login-card {
+        max-width: 420px;
+        padding: 28px 22px;
+    }
+
+    .login-heading h2 {
+        font-size: 24px;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+    .login-page {
+        padding: 30px 14px;
+    }
+
+    .login-card {
+        padding: 25px 18px;
+        border-radius: 14px;
+    }
+
+    .login-heading h2 {
+        font-size: 22px;
+    }
+
+    .login-form input {
+        font-size: 14px;
+    }
+
+    .social-login button {
+        font-size: 14px;
+    }
 }
