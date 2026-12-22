@@ -1,0 +1,123 @@
+.wl-footer {
+    background: #082b52;
+    color: #c9dbef;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+    border-top: 4px solid #ff6a13;
+}
+
+.wl-footer *,
+.wl-footer *::before {
+    box-sizing: border-box;
+}
+
+.wl-footer__grid {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 48px 24px 32px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr 1.3fr;
+    gap: 32px;
+}
+
+.wl-footer p {
+    margin: 12px 0;
+}
+
+.wl-footer .wl-logo {
+    color: #fff;
+}
+
+.wl-footer h2 {
+    margin: 0 0 14px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.wl-footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wl-footer li {
+    margin-bottom: 8px;
+}
+
+.wl-footer a {
+    color: #c9dbef;
+    text-decoration: none;
+    transition: color .2s, background .2s;
+}
+
+.wl-footer a:hover {
+    color: #ff9a5c;
+}
+
+.wl-footer .wl-logo:hover {
+    color: #fff;
+}
+
+.wl-footer a:focus-visible {
+    outline: 3px solid #ff6a13;
+    outline-offset: 2px;
+}
+
+.wl-footer address {
+    font-style: normal;
+    overflow-wrap: anywhere;
+}
+
+.wl-footer small {
+    color: #93afd0;
+}
+
+.wl-socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.wl-socials a {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #154473;
+}
+
+.wl-footer .wl-socials a:hover {
+    background: #ff6a13;
+    color: #fff;
+}
+
+.wl-footer .wl-footer__copy {
+    margin: 0;
+    padding: 18px 24px;
+    border-top: 1px solid #1d4a78;
+    text-align: center;
+    font-size: 13px;
+}
+
+@media (max-width: 1024px) {
+    .wl-footer__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .wl-footer__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 16px;
+        padding: 36px 16px 24px;
+    }
+
+    .wl-footer__grid>div {
+        grid-column: 1 / -1;
+    }
+}
