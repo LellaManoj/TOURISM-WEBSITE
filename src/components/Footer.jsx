@@ -63,12 +63,12 @@ export default function Footer() {
                     <address>
                         <p>123 Travel Plaza,<br />Bangalore, India</p>
                         <p><a href="tel:+919876543210">+91 98765 43210</a></p>
-                        <p><a href="mailto:hello@wanderlux.com">hello@wanderlux.com</a></p>
+                        <p><a href="mailto:hello@M3-Tourism.com">hello@M3-Tourism.com</a></p>
                     </address>
                     <small>Sample details for demonstration only.</small>
                 </div>
             </div>
-            <p className="wl-footer__copy">© {new Date().getFullYear()} Wanderlux. All rights reserved.</p>
+            <p className="wl-footer__copy">© {new Date().getFullYear()} M3-Tourism. All rights reserved.</p>
         </footer>
     )
 }
