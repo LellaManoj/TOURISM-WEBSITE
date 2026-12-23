@@ -1,65 +1,124 @@
+
 import { Link, useParams } from 'react-router-dom'
 import { destinations } from '../data/destinations'
 import '../styles/DestinationDetails.css'
 
 export default function DestinationDetails() {
   const { id } = useParams()
-  const destination = destinations.find((item) => item.slug === id?.toLowerCase())
+
+  const destination = destinations.find(
+    (item) => item.slug === id?.toLowerCase()
+  )
+
+  // Connect destinations with existing package IDs
+  const packageIds = {
+    goa: 4,
+    kashmir: 2,
+    bali: 1,
+    dubai: 3,
+    maldives: 5
+  }
+
+  const packageId = destination
+    ? packageIds[destination.slug]
+    : null
 
   if (!destination) {
     return (
       <section className="destination-details destination-details--not-found">
         <h1>Destination not found</h1>
         <p>We couldn't find that destination. Browse our available places to plan your trip.</p>
-        <Link className="destination-details__back" to="/destinations">Browse destinations</Link>
+        <Link className="destination-details__back" to="/destinations">
+          Browse destinations
+        </Link>
       </section>
     )
   }
 
   return (
     <section className="destination-details">
+
       <div className="destination-details__topbar">
-        <Link className="destination-details__back" to="/destinations">← All destinations</Link>
+        <Link className="destination-details__back" to="/destinations">
+          ← All destinations
+        </Link>
       </div>
 
       <section
         className="destination-details__hero"
-        style={{ backgroundImage: `linear-gradient(90deg, rgba(4, 35, 67, .84), rgba(4, 35, 67, .12)), url(${destination.image})` }}
+        style={{
+          backgroundImage: `linear-gradient(90deg, rgba(4, 35, 67, .84), rgba(4, 35, 67, .12)), url(${destination.image})`
+        }}
         aria-label={`${destination.name} destination`}
       >
         <div className="destination-details__hero-content">
-          <span className="destination-details__category">{destination.category}</span>
+          <span className="destination-details__category">
+            {destination.category}
+          </span>
+
           <h1>{destination.name}</h1>
-          <p className="destination-details__location">{destination.location}</p>
-          <p className="destination-details__description">{destination.description}</p>
+
+          <p className="destination-details__location">
+            {destination.location}
+          </p>
+
+          <p className="destination-details__description">
+            {destination.description}
+          </p>
         </div>
       </section>
 
       <div className="destination-details__content">
+
         <article className="destination-details__overview">
           <h2>About {destination.name}</h2>
-          <p>{destination.description} Find the highlights that make {destination.name} a memorable place to visit.</p>
+
+          <p>
+            {destination.description} Find the highlights that make
+            {` ${destination.name} `}a memorable place to visit.
+          </p>
+
           <div className="destination-details__facts">
+
             <div>
               <span>Category</span>
               <strong>{destination.category}</strong>
             </div>
+
             <div>
               <span>Region</span>
               <strong>{destination.region}</strong>
             </div>
+
             <div>
               <span>Guest rating</span>
-              <strong>★ {destination.rating} ({destination.reviews.toLocaleString('en-IN')} reviews)</strong>
+              <strong>
+                ★ {destination.rating} ({destination.reviews.toLocaleString('en-IN')} reviews)
+              </strong>
             </div>
+
           </div>
         </article>
 
         <aside className="destination-details__price-card">
           <span>Starting from</span>
-          <p><strong>₹{destination.price.toLocaleString('en-IN')}</strong> / person</p>
-          <Link to="/packages">Explore travel packages</Link>
+
+          <p>
+            <strong>₹{destination.price.toLocaleString('en-IN')}</strong> / person
+          </p>
+
+          {packageId ? (
+            <Link to={`/packages/${packageId}`}>
+              Explore More Travel Packages
+            </Link>
+          ) : (
+            <p className="destination-no-package">
+              Travel package coming soon!
+            </p>
+          )}
+
         </aside>
+
       </div>
     </section>
   )
