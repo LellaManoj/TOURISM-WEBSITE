@@ -1,6 +1,5 @@
 import { useState } from "react";
 import "../styles/Hotels.css";
-import HotelCard from "../components/HotelCard";
 
 // CHANGE IMAGES HERE
 const u = (id) => `https://images.unsplash.com/photo-${id}?w=900&auto=format&fit=crop`;
@@ -12,6 +11,12 @@ const photos = {
     lake: u("1571896349842-33c89424de2d"),
     ubud: u("1551882547-ff40c63fe5fa"),
     city: u("1564501049412-61c2a3083791"),
+    kashmir: u("1595815771614-ade9d652a65d"),
+    maldives: u("1514282401047-d79a71a590e8"),
+    swiss: u("1571896349842-33c89424de2d"),
+    paris: u("1564501049412-61c2a3083791"),
+    singapore: u("1542314831-068cd1dbfeeb"),
+    thailand: u("1520250497591-112f2f40a3f4"),
 };
 const bg = (key) => ({ backgroundImage: `url("${photos[key]}")` });
 
@@ -23,6 +28,11 @@ const hotels = [
     ["lake", "Lakeside Retreat", "Srinagar", "India", 3, 4.4, 540, 3999, ["Free Wi-Fi", "Parking", "Room Service"], "Simple, warm rooms near Dal Lake."],
     ["ubud", "Ubud Garden Villas", "Bali", "Indonesia", 5, 4.9, 990, 11999, ["Free Wi-Fi", "Swimming Pool", "Fitness Centre", "Air Conditioning"], "Private villas surrounded by greenery."],
     ["city", "City Comfort Inn", "Dubai", "UAE", 3, 4.2, 710, 4999, ["Free Wi-Fi", "Air Conditioning", "Fitness Centre"], "Practical base with easy metro access."],
+    ["kashmir", "Snow Peak Lodge", "Kashmir", "India", 4, 4.7, 620, 6499, ["Free Wi-Fi", "Restaurant", "Parking", "Room Service"], "Cosy rooms with mountain views."],
+    ["maldives", "Blue Lagoon Villas", "Malé", "Maldives", 5, 4.9, 1150, 11999, ["Free Wi-Fi", "Swimming Pool", "Restaurant", "Room Service"], "Villas beside clear blue water."],
+    ["swiss", "Alpine View Hotel", "Interlaken", "Switzerland", 5, 4.9, 870, 11999, ["Free Wi-Fi", "Restaurant", "Parking", "Room Service"], "Mountain views in the heart of the Alps."],
+    ["paris", "Paris Central Hotel", "Paris", "France", 4, 4.6, 1540, 10999, ["Free Wi-Fi", "Restaurant", "Room Service", "Air Conditioning"], "Charming rooms with easy access to city sights."],
+    ["singapore", "Marina Stay", "Singapore", "Singapore", 4, 4.7, 1180, 9999, ["Free Wi-Fi", "Swimming Pool", "Fitness Centre", "Air Conditioning"], "Modern comfort near the waterfront."],
 ].map(([id, name, city, country, stars, score, reviews, price, facilities, text]) => ({ id, name, city, country, stars, score, reviews, price, facilities, text }));
 
 const allFacilities = ["Free Wi-Fi", "Swimming Pool", "Restaurant", "Parking", "Air Conditioning", "Room Service", "Fitness Centre"];
@@ -37,6 +47,8 @@ export default function Hotels() {
     const [facilities, setFacilities] = useState([]);
     const [sort, setSort] = useState("");
     const [message, setMessage] = useState("");
+    const [booked, setBooked] = useState([]);
+    const [popup, setPopup] = useState(null);
 
     const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
     const badDates = form.checkIn && form.checkOut && form.checkOut <= form.checkIn;
@@ -57,15 +69,16 @@ export default function Hotels() {
     const reset = () => { setCity(""); setMaxPrice(12000); setStars(0); setFacilities([]); setSort(""); setForm({ ...form, city: "" }); };
 
     const book = (h) => {
-        if (!form.checkIn || !form.checkOut || badDates) return setMessage("Choose a check-in date and a later check-out date, then press Book Now again.");
+        if (!form.checkIn || !form.checkOut || badDates) return setPopup({ title: "Select your dates", text: "Choose a check-in date and a later check-out date at the top, then press Book Now again." });
         const nights = (new Date(form.checkOut) - new Date(form.checkIn)) / 86400000;
         const booking = { id: `M3-${Date.now()}`, name: h.name, location: `${h.city}, ${h.country}`, image: photos[h.id], checkIn: form.checkIn, checkOut: form.checkOut, guests: Number(form.guests), bookedOn: today, status: "Upcoming", total: nights * h.price };
         try {
             const saved = JSON.parse(localStorage.getItem("m3_bookings")) || [];
             localStorage.setItem("m3_bookings", JSON.stringify([booking, ...saved]));
-            setMessage(`Demo booking confirmed: ${h.name}, ${nights} night(s), ${money(booking.total)}. No payment taken.`);
+            setBooked([...booked, h.id]);
+            setPopup({ title: "✓ Booked successfully!", text: `${h.name} is booked for ${nights} night(s), total ${money(booking.total)}. Thank you for booking! (Demo only, no payment taken.)` });
         } catch {
-            setMessage("The demo booking could not be saved in this browser.");
+            setPopup({ title: "Booking not saved", text: "This browser could not save the demo booking." });
         }
     };
 
@@ -149,7 +162,9 @@ export default function Hotels() {
                                     </details>
                                     <div className="hotels-top">
                                         <strong>{money(h.price)} / night</strong>
-                                        <button className="hotels-btn" onClick={() => book(h)}>Book Now</button>
+                                        <button className={booked.includes(h.id) ? "hotels-btn booked" : "hotels-btn"} disabled={booked.includes(h.id)} onClick={() => book(h)}>
+                                            {booked.includes(h.id) ? "✓ Booked" : "Book Now"}
+                                        </button>
                                     </div>
                                 </div>
                             </article>
@@ -157,6 +172,16 @@ export default function Hotels() {
                     </div>
                 </section>
             </div>
+
+            {popup && (
+                <div className="hotels-overlay">
+                    <div className="hotels-popup" role="dialog" aria-modal="true">
+                        <h3>{popup.title}</h3>
+                        <p>{popup.text}</p>
+                        <button autoFocus className="hotels-btn orange" onClick={() => setPopup(null)}>Done</button>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

@@ -219,108 +219,136 @@
     }
 }
 
-/* Image fits the card, zooms slightly on hover */
-.hotels-photo {
-    position: relative;
-    overflow: hidden;
-}
-
-.hotels-photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .4s;
-}
-
-.hotels-card:hover .hotels-photo img {
-    transform: scale(1.05);
-}
-
-/* Neat, equal-height cards */
-.hotels-grid {
-    align-items: stretch;
-}
-
-.hotels-card {
-    display: flex;
-    flex-direction: column;
-}
-
-.hotels-info {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.hotels-foot {
-    margin-top: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-}
-
-/* Like button */
-.hotels-like {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 1;
-    width: 38px;
-    height: 38px;
-    display: grid;
-    place-items: center;
-    border: 0;
-    border-radius: 50%;
-    background: #fff;
-    color: #08172e;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-.hotels-like.liked {
-    color: #e0243a;
-}
-
-/* Booking popup */
-.hotels-btn.done {
-    background: #16875a;
+.hotels-btn.booked {
+    background: #1b7a3d;
     cursor: default;
 }
 
 .hotels-overlay {
     position: fixed;
     inset: 0;
-    z-index: 2000;
+    z-index: 9999;
     display: grid;
     place-items: center;
-    padding: 16px;
-    background: rgba(8, 23, 46, .6);
+    padding: 20px;
+    background: rgba(3, 22, 56, .6);
 }
 
 .hotels-popup {
     width: 100%;
     max-width: 380px;
-    max-height: 100%;
-    overflow-y: auto;
-    display: grid;
-    justify-items: center;
-    gap: 8px;
     padding: 28px;
-    border-radius: 18px;
-    background: #fff;
     text-align: center;
+    background: #fff;
+    border-radius: 14px;
 }
 
-.hotels-tick {
-    width: 72px;
-    height: 72px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #16875a;
-    color: #fff;
-    font-size: 40px;
+@media (min-width: 901px) {
+    .hotels .hotels-filters {
+        position: sticky;
+        top: 88px;
+        max-height: calc(100vh - 104px);
+        overflow-y: auto;
+    }
+}
+
+/* Same size for every card */
+.hotels .hotels-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    align-items: stretch;
+}
+
+.hotels .hotels-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.hotels .hotels-photo {
+    flex: 0 0 200px;
+    height: 200px;
+}
+
+.hotels .hotels-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.hotels .hotels-foot {
+    margin-top: auto;
+}
+
+/* Zoom the card on hover */
+.hotels .hotels-card {
+    transition: transform .3s, box-shadow .3s;
+}
+
+.hotels .hotels-card:hover {
+    transform: scale(1.04);
+    box-shadow: 0 14px 30px rgba(3, 22, 56, .2);
+    position: relative;
+    z-index: 2;
+}
+
+/* Tablet and mobile */
+@media (max-width: 900px) {
+    .hotels .hotels-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .hotels .hotels-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+    }
+}
+
+/* Shorter cards */
+.hotels .hotels-photo {
+    flex: 0 0 150px;
+    height: 150px;
+}
+
+.hotels .hotels-info {
+    padding: 12px;
+    gap: 4px;
+}
+
+.hotels .hotels-info h3 {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.hotels .hotels-info p {
+    font-size: .85rem;
+    margin: 0;
+}
+
+.hotels .hotels-info ul {
+    margin: 2px 0;
+}
+
+.hotels .hotels-info li {
+    padding: 2px 8px;
+    font-size: .7rem;
+}
+
+.hotels .hotels-info details {
+    margin: 0 0 6px;
+}
+
+.hotels .hotels-foot {
+    padding-top: 8px;
+}
+
+.hotels .hotels-btn {
+    min-height: 34px;
+    padding: 6px 14px;
+}
+
+.hotels .hotels-info>p {
+    display: none;
 }
