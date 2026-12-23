@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../styles/Hotels.css";
+import HotelCard from "../components/HotelCard";
 
 // CHANGE IMAGES HERE
 const u = (id) => `https://images.unsplash.com/photo-${id}?w=900&auto=format&fit=crop`;
