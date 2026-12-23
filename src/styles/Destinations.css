@@ -59,7 +59,7 @@
   margin: -10px auto 0;
   padding: 11px 12px;
   display: grid;
-  grid-template-columns: 1fr minmax(260px, 380px) 120px;
+  grid-template-columns: minmax(390px, 1.3fr) minmax(130px, .5fr) minmax(210px, 1fr) 100px;
   align-items: center;
   gap: 12px;
   background: #fff;
@@ -69,7 +69,7 @@
 
 .destination-filter {
   display: grid;
-  grid-template-columns: repeat(6, minmax(58px, 1fr));
+  grid-template-columns: repeat(5, minmax(58px, 1fr));
   gap: 8px;
 }
 
@@ -89,6 +89,36 @@
   background: #0a61cf;
   color: #fff;
   box-shadow: 0 5px 12px rgba(10, 97, 207, .22);
+}
+
+.destination-region {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 10px;
+  border: 1px solid #edf1f5;
+  border-radius: 12px;
+  background: #f1f5f9;
+  color: #4c6580;
+}
+
+.destination-region span {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.destination-region select {
+  width: 100%;
+  min-width: 0;
+  padding: 0 0 0 5px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #0b2545;
+  font: 600 11px 'Poppins', 'Segoe UI', sans-serif;
+  cursor: pointer;
 }
 
 .destination-search {
@@ -177,11 +207,12 @@
 
 .destination-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
 
 .destination-card {
+  position: relative;
   min-width: 0;
   overflow: hidden;
   border: 1px solid #dfe7ef;
@@ -191,6 +222,18 @@
   transition: transform .18s ease, box-shadow .18s ease;
 }
 
+.destination-card__link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.destination-card__link:focus-visible {
+  outline: 3px solid #0b64d6;
+  outline-offset: -3px;
+}
+
 .destination-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 18px rgba(11, 37, 69, .13);
@@ -198,7 +241,7 @@
 
 .destination-card__image-wrap {
   position: relative;
-  height: 128px;
+  height: 158px;
   background: #dbe8f2;
 }
 
@@ -211,6 +254,7 @@
 
 .destination-card__favorite {
   position: absolute;
+  z-index: 1;
   top: 8px;
   right: 8px;
   width: 26px;
@@ -236,16 +280,36 @@
 }
 
 .destination-card__body {
-  height: 88px;
-  padding: 8px 8px 7px;
+  min-height: 178px;
+  padding: 11px 12px 10px;
 }
 
 .destination-card__body h3 {
-  margin: 0 0 2px;
+  margin: 0;
   color: #102a43;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.1;
   font-weight: 800;
+}
+
+.destination-card__link:hover .destination-card__body h3,
+.destination-card__link:focus-visible .destination-card__body h3 {
+  color: #0b64d6;
+}
+
+.destination-card__location {
+  margin: 5px 0 0;
+  color: #0b64d6;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.destination-card__description {
+  min-height: 36px;
+  margin: 5px 0 7px;
+  color: #627487;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 .destination-card__rating {
@@ -270,15 +334,15 @@
 }
 
 .destination-card__footer {
-  height: 38px;
+  min-height: 34px;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 4px;
 }
 
 .destination-card__footer p {
-  margin: 0 0 2px;
+  margin: 0;
   color: #172e45;
   font-size: 11px;
   white-space: nowrap;
@@ -362,11 +426,26 @@
   .destination-toolbar__inner {
     height: auto;
     margin-top: 0;
-    grid-template-columns: 1fr 120px;
+    grid-template-columns: minmax(0, 1fr) 120px;
   }
 
   .destination-filter {
     grid-column: 1 / -1;
+  }
+
+  .destination-region {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .destination-search {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .destination-search__button {
+    grid-column: 2;
+    grid-row: 3;
   }
 
   .destination-grid {
@@ -402,6 +481,20 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
+  .destination-region {
+    grid-column: 1 / -1;
+  }
+
+  .destination-search {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .destination-search__button {
+    grid-column: 2;
+    grid-row: auto;
+  }
+
   .destination-filter button {
     height: 42px;
   }
@@ -415,13 +508,21 @@
   }
 
   .destination-card__image-wrap {
-    height: 118px;
+    height: 132px;
   }
 }
 
 @media (max-width: 420px) {
   .destination-toolbar__inner {
     grid-template-columns: 1fr;
+  }
+
+  .destination-filter,
+  .destination-region,
+  .destination-search,
+  .destination-search__button {
+    grid-column: 1;
+    grid-row: auto;
   }
 
   .destination-search__button {

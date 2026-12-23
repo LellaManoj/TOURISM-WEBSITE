@@ -1,0 +1,213 @@
+.destination-details {
+  min-height: 70vh;
+  padding-bottom: 64px;
+  background: #f5f8fb;
+  color: #0b2545;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+.destination-details__topbar {
+  width: min(1140px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 22px 0;
+}
+
+.destination-details__back {
+  color: #0b64d6;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.destination-details__back:hover {
+  text-decoration: underline;
+}
+
+.destination-details__hero {
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  background-position: center;
+  background-size: cover;
+}
+
+.destination-details__hero-content {
+  width: min(1140px, calc(100% - 48px));
+  margin: 0 auto;
+  color: #fff;
+}
+
+.destination-details__category {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .14);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.destination-details__hero h1 {
+  margin: 14px 0 4px;
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.05;
+}
+
+.destination-details__location {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.destination-details__description {
+  max-width: 560px;
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.destination-details__content {
+  width: min(1140px, calc(100% - 48px));
+  margin: -32px auto 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 22px;
+}
+
+.destination-details__overview,
+.destination-details__price-card {
+  padding: 26px;
+  border: 1px solid #e2eaf2;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(11, 37, 69, .08);
+}
+
+.destination-details__overview h2 {
+  margin: 0 0 10px;
+  color: #08347e;
+  font-size: 24px;
+}
+
+.destination-details__overview > p {
+  margin: 0;
+  color: #52677c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.destination-details__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.destination-details__facts div {
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+  background: #f3f7fb;
+}
+
+.destination-details__facts span,
+.destination-details__facts strong {
+  display: block;
+}
+
+.destination-details__facts span {
+  margin-bottom: 5px;
+  color: #667b8f;
+  font-size: 11px;
+}
+
+.destination-details__facts strong {
+  color: #102a43;
+  font-size: 13px;
+}
+
+.destination-details__price-card > span {
+  color: #667b8f;
+  font-size: 13px;
+}
+
+.destination-details__price-card p {
+  margin: 5px 0 18px;
+  color: #52677c;
+  font-size: 13px;
+}
+
+.destination-details__price-card p strong {
+  color: #0b2545;
+  font-size: 24px;
+}
+
+.destination-details__price-card > a {
+  min-height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #0b64d6;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.destination-details__price-card > a:hover {
+  background: #084ea8;
+}
+
+.destination-details--not-found {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.destination-details--not-found h1 {
+  margin: 0 0 8px;
+  color: #08347e;
+}
+
+.destination-details--not-found p {
+  max-width: 480px;
+  color: #52677c;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .destination-details__hero {
+    min-height: 320px;
+  }
+
+  .destination-details__content {
+    grid-template-columns: 1fr;
+  }
+
+  .destination-details__facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .destination-details__topbar,
+  .destination-details__hero-content,
+  .destination-details__content {
+    width: min(100% - 24px, 1140px);
+  }
+
+  .destination-details__hero {
+    min-height: 280px;
+  }
+
+  .destination-details__overview,
+  .destination-details__price-card {
+    padding: 20px;
+  }
+}
