@@ -33,6 +33,7 @@ const hotels = [
     ["swiss", "Alpine View Hotel", "Interlaken", "Switzerland", 5, 4.9, 870, 11999, ["Free Wi-Fi", "Restaurant", "Parking", "Room Service"], "Mountain views in the heart of the Alps."],
     ["paris", "Paris Central Hotel", "Paris", "France", 4, 4.6, 1540, 10999, ["Free Wi-Fi", "Restaurant", "Room Service", "Air Conditioning"], "Charming rooms with easy access to city sights."],
     ["singapore", "Marina Stay", "Singapore", "Singapore", 4, 4.7, 1180, 9999, ["Free Wi-Fi", "Swimming Pool", "Fitness Centre", "Air Conditioning"], "Modern comfort near the waterfront."],
+
 ].map(([id, name, city, country, stars, score, reviews, price, facilities, text]) => ({ id, name, city, country, stars, score, reviews, price, facilities, text }));
 
 const allFacilities = ["Free Wi-Fi", "Swimming Pool", "Restaurant", "Parking", "Air Conditioning", "Room Service", "Fitness Centre"];
