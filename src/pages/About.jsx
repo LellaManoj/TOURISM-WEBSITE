@@ -4,7 +4,7 @@ import "../styles/About.css";
 // CHANGE IMAGES HERE
 const u = (id) => `https://images.unsplash.com/photo-${id}?w=900&auto=format&fit=crop`;
 const photos = {
-    hero: u("1506905925346-21bda4d32df4"),
+    hero: u("1507525428034-b723cf961d3e"),
     story: u("1512343879784-a960bf40e7f2"),
     beach: u("1507525428034-b723cf961d3e"),
     mountain: u("1464822759023-fed622ff2c3b"),
