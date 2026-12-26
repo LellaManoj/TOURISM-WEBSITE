@@ -20,23 +20,23 @@ function Icon({ name, size = 20 }) {
 }
 
 export default function Contact() {
-  const [sent, setSent] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
 
   function submit(event) {
-      event.preventDefault()
-      setSent(true)
-      event.currentTarget.reset()
-    }
+    event.preventDefault()
+    setSubmitted(true)
+    event.currentTarget.reset()
+  }
 
-    const contactCards = [
-      { icon: 'phone', title: 'Call Us', value: '+91 93478 93134', note: 'Mon - Sat, 9AM - 8PM' },
-      { icon: 'mail', title: 'Email Us', value: 'hello@M2-Tourism.com', note: "We'll reply within 24 hrs" },
-      { icon: 'pin', title: 'Our Office', value: '123 Travel Plaza,', note: 'Bangalore, KA 560001' },
-      { icon: 'support', title: '24/7 Support', value: '+91 93478 93134', note: 'For urgent queries' },
-    ]
+  const contactCards = [
+    { icon: 'phone', title: 'Call Us', value: '+91 98765 43210', href: 'tel:+919876543210', note: 'Mon - Sat, 9AM - 8PM' },
+    { icon: 'mail', title: 'Email Us', value: 'hello@M3-Tourism.com', href: 'mailto:hello@M3-Tourism.com', note: "We'll reply within 24 hrs" },
+    { icon: 'pin', title: 'Our Office', value: '123 Travel Plaza,', note: 'Bangalore, India' },
+    { icon: 'support', title: '24/7 Support', value: '+91 98765 43210', href: 'tel:+919876543210', note: 'For urgent queries' },
+  ]
 
-    return (
-      <main className="contact-page">
+  return (
+    <main className="contact-page">
         <section
           className="contact-hero"
           style={{ backgroundImage: `linear-gradient(90deg, rgba(4,70,145,.92) 0%, rgba(24,126,205,.45) 58%, rgba(0,0,0,.02) 100%), url(${destinationHero})` }}
@@ -57,7 +57,7 @@ export default function Contact() {
                 <span className="contact-card__icon"><Icon name={card.icon} size={25} /></span>
                 <div>
                   <h2>{card.title}</h2>
-                  <strong>{card.value}</strong>
+                  <strong>{card.href ? <a href={card.href}>{card.value}</a> : card.value}</strong>
                   <p>{card.note}</p>
                 </div>
               </article>
@@ -67,25 +67,25 @@ export default function Contact() {
           <div className="contact-content">
             <section className="contact-form-card">
               <h2>Send Message</h2>
-              <p>Fill out the form below and we'll get back to you shortly.</p>
-              <form onSubmit={submit}>
+              <p>Fields marked * are required. This demo shows a confirmation only; no message is sent.</p>
+              <form onSubmit={submit} onChange={() => setSubmitted(false)}>
                 <div className="contact-form__row">
-                  <input name="name" placeholder="Your Name" aria-label="Your name" required />
-                  <input name="email" type="email" placeholder="Your Email" aria-label="Your email" required />
+                  <input name="name" placeholder="Your Name *" aria-label="Your name" autoComplete="name" required />
+                  <input name="email" type="email" placeholder="Your Email *" aria-label="Your email" autoComplete="email" required />
                 </div>
                 <div className="contact-form__row">
-                  <input name="phone" type="tel" placeholder="Your Phone" aria-label="Your phone" />
-                  <select name="queryType" defaultValue="" aria-label="Select query type" required>
-                    <option value="" disabled>Select Query Type</option>
+                  <input name="phone" type="tel" placeholder="Your Phone (optional)" aria-label="Your phone" autoComplete="tel" />
+                  <select name="queryType" defaultValue="" aria-label="Select query type *" required>
+                    <option value="" disabled>Select Query Type *</option>
                     <option>Destination Information</option>
                     <option>Package Booking</option>
                     <option>Hotel Booking</option>
                     <option>Travel Support</option>
                   </select>
                 </div>
-                <textarea name="message" placeholder="Your Message" aria-label="Your message" required />
+                <textarea name="message" placeholder="Your Message *" aria-label="Your message" required />
                 <button type="submit"><Icon name="send" size={18} /> Send Message</button>
-                {sent && <p className="contact-form__success" role="status">Thank you! Your message has been sent.</p>}
+                {submitted && <p className="contact-form__success" role="status">Thanks! Your form was submitted successfully. This is a frontend-only confirmation; no message was sent.</p>}
               </form>
             </section>
 
@@ -95,8 +95,8 @@ export default function Contact() {
                 <p>Visit us at our office or get directions.</p>
                 <ul>
                   <li><span><Icon name="pin" size={18} /></span><div><strong>123 Travel Plaza,</strong><br />Bangalore, KA 560001</div></li>
-                  <li><span><Icon name="phone" size={18} /></span><strong>+91 98765 43210</strong></li>
-                  <li><span><Icon name="mail" size={18} /></span><strong>hello@wanderlux.com</strong></li>
+                  <li><span><Icon name="phone" size={18} /></span><strong><a href="tel:+919876543210">+91 98765 43210</a></strong></li>
+                  <li><span><Icon name="mail" size={18} /></span><strong><a href="mailto:hello@M3-Tourism.com">hello@M3-Tourism.com</a></strong></li>
                   <li><span><Icon name="clock" size={18} /></span><strong>Mon - Sat: 9AM - 8PM</strong></li>
                 </ul>
                 <h3>Follow Us</h3>
@@ -113,6 +113,6 @@ export default function Contact() {
             </aside>
           </div>
         </section>
-      </main>
-    )
-  }
+    </main>
+  )
+}
