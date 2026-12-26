@@ -346,3 +346,23 @@
         font-size: 13px;
     }
 }
+.login-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 18px;
+    text-decoration: none;
+    color: #102b46;
+    font-size: 23px;
+    font-weight: 800;
+    transition: transform 0.3s ease;
+}
+
+.login-logo:hover {
+    transform: translateY(-2px);
+}
+
+.login-logo svg {
+    flex-shrink: 0;
+}

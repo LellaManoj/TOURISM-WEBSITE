@@ -1,7 +1,17 @@
 
 import { Link, useParams } from 'react-router-dom'
 import { destinations } from '../data/destinations'
+import packages from '../data/packages'
 import '../styles/DestinationDetails.css'
+
+// Connect destinations with existing package IDs
+const packageIds = {
+  goa: 4,
+  kashmir: 2,
+  bali: 1,
+  dubai: 3,
+  maldives: 5
+}
 
 export default function DestinationDetails() {
   const { id } = useParams()
@@ -10,30 +20,27 @@ export default function DestinationDetails() {
     (item) => item.slug === id?.toLowerCase()
   )
 
-  // Connect destinations with existing package IDs
-  const packageIds = {
-    goa: 4,
-    kashmir: 2,
-    bali: 1,
-    dubai: 3,
-    maldives: 5
-  }
-
-  const packageId = destination
-    ? packageIds[destination.slug]
-    : null
-
   if (!destination) {
     return (
       <section className="destination-details destination-details--not-found">
         <h1>Destination not found</h1>
-        <p>We couldn't find that destination. Browse our available places to plan your trip.</p>
+        <p>
+          We couldn't find that destination. Browse our available
+          places to plan your trip.
+        </p>
         <Link className="destination-details__back" to="/destinations">
           Browse destinations
         </Link>
       </section>
     )
   }
+
+  // Find the matching package
+  const packageId = packageIds[destination.slug]
+
+  const packageData = packages.find(
+    (item) => item.id === packageId
+  )
 
   return (
     <section className="destination-details">
@@ -101,20 +108,34 @@ export default function DestinationDetails() {
         </article>
 
         <aside className="destination-details__price-card">
-          <span>Starting from</span>
 
-          <p>
-            <strong>₹{destination.price.toLocaleString('en-IN')}</strong> / person
-          </p>
+          {packageData ? (
+            <>
+              <span>Starting from</span>
 
-          {packageId ? (
-            <Link to={`/packages/${packageId}`}>
-              Explore More Travel Packages
-            </Link>
+              <p>
+                <strong>
+                  ₹{packageData.price.toLocaleString('en-IN')}
+                </strong>
+                {' / person'}
+              </p>
+
+              <Link to={`/packages/${packageData.id}`}>
+                Explore More Travel Packages
+              </Link>
+            </>
           ) : (
-            <p className="destination-no-package">
-              Travel package coming soon!
-            </p>
+            <>
+              <span>Travel Package</span>
+
+              <p className="destination-no-package">
+                Coming Soon!
+              </p>
+
+              <Link to="/packages">
+                Browse All Packages
+              </Link>
+            </>
           )}
 
         </aside>
